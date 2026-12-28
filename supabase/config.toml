@@ -1,0 +1,14 @@
+project_id = "ssvgwezavmjnwegnjfjo"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[functions.submit-booking]
+verify_jwt = false
+
+[functions.admin-create-staff]
+verify_jwt = true

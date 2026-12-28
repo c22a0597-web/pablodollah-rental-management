@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-brand-red: #e11d48;
+  --color-brand-red-dark: #be123c;
+  --color-brand-blue: #2563eb;
+  --color-brand-blue-dark: #1d4ed8;
+  --color-surface-950: #07090f;
+  --color-surface-900: #0c101b;
+  --color-surface-850: #111626;
+  --color-surface-800: #171e33;
+}
+
+@layer base {
+  html {
+    font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background-color: #07090f;
+    color: #ffffff;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+.gaming-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.glass-panel {
+  background: rgba(17, 22, 38, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.btn-primary-gradient {
+  background: linear-gradient(135deg, #e11d48 0%, #2563eb 100%);
+  box-shadow: 0 10px 30px -10px rgba(225, 29, 72, 0.45);
+}
+
+.btn-primary-gradient:hover {
+  filter: brightness(1.08);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
