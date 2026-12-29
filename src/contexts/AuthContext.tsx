@@ -11,6 +11,13 @@ interface AuthContextValue {
   isAdmin: boolean;
   isSuperAdmin: boolean;
   signIn: (email: string, password: string) => Promise<{ error: string | null }>;
+  signInCustomer: (email: string, password: string) => Promise<{ error: string | null }>;
+  signUpCustomer: (params: {
+    email: string;
+    password: string;
+    fullName: string;
+    phone: string;
+  }) => Promise<{ error: string | null; needsConfirmation: boolean }>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
 }
@@ -90,6 +97,36 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { error: null };
   };
 
+  const signInCustomer = async (email: string, password: string): Promise<{ error: string | null }> => {
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    return { error: error ? error.message : null };
+  };
+
+  const signUpCustomer = async ({
+    email,
+    password,
+    fullName,
+    phone,
+  }: {
+    email: string;
+    password: string;
+    fullName: string;
+    phone: string;
+  }): Promise<{ error: string | null; needsConfirmation: boolean }> => {
+    const { data, error } = await supabase.auth.signUp({
+      email: email.trim(),
+      password,
+      options: {
+        data: { full_name: fullName.trim(), phone: phone.trim() },
+      },
+    });
+    if (error) {
+      return { error: error.message, needsConfirmation: false };
+    }
+    const needsConfirmation = !data.session;
+    return { error: null, needsConfirmation };
+  };
+
   const signOut = async () => {
     await supabase.auth.signOut();
     setSession(null);
@@ -108,7 +145,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ session, user, profile, loading, isAdmin, isSuperAdmin, signIn, signOut, refreshProfile }}
+      value={{
+        session,
+        user,
+        profile,
+        loading,
+        isAdmin,
+        isSuperAdmin,
+        signIn,
+        signInCustomer,
+        signUpCustomer,
+        signOut,
+        refreshProfile,
+      }}
     >
       {children}
     </AuthContext.Provider>

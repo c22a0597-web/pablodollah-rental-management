@@ -18,6 +18,7 @@ import type { DeliveryMethod, Product, ServiceState } from '../../types/database
 import { BUSINESS, buildBookingWhatsAppUrl } from '../../config/business';
 import { addDaysISO, calculateRentalDays, formatRM, getTodayMY } from '../../lib/format';
 import { supabase } from '../../lib/supabase';
+import { useAuth } from '../../contexts/AuthContext';
 
 interface BookingFormProps {
   products: Product[];
@@ -27,6 +28,7 @@ interface BookingFormProps {
 
 export function BookingForm({ products, preselectedProductId, onClearPreselect }: BookingFormProps) {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const today = useMemo(() => getTodayMY(), []);
 
   const [fullName, setFullName] = useState('');
@@ -44,6 +46,16 @@ export function BookingForm({ products, preselectedProductId, onClearPreselect }
   const [selectedQty, setSelectedQty] = useState<Record<string, number>>({});
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (user) {
+      if (user.email && !email) setEmail(user.email);
+      const metaName = user.user_metadata?.full_name as string | undefined;
+      const metaPhone = user.user_metadata?.phone as string | undefined;
+      if (metaName && !fullName) setFullName(metaName);
+      if (metaPhone && !phone) setPhone(metaPhone);
+    }
+  }, [user, email, fullName, phone]);
 
   useEffect(() => {
     if (preselectedProductId) {

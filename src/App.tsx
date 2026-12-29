@@ -7,6 +7,8 @@ import { HomePage } from './pages/HomePage';
 import { BookingSuccessPage } from './pages/BookingSuccessPage';
 import { BlogListPage } from './pages/BlogListPage';
 import { BlogDetailPage } from './pages/BlogDetailPage';
+import { CustomerAuthPage } from './pages/CustomerAuthPage';
+import { CustomerAccountPage } from './pages/CustomerAccountPage';
 import { AdminLoginPage } from './pages/admin/AdminLoginPage';
 import { DashboardPage } from './pages/admin/DashboardPage';
 import { BookingsPage } from './pages/admin/BookingsPage';
@@ -29,6 +31,9 @@ export function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/blog" element={<BlogListPage />} />
             <Route path="/blog/:slug" element={<BlogDetailPage />} />
+            <Route path="/login" element={<CustomerAuthPage defaultMode="signin" />} />
+            <Route path="/signup" element={<CustomerAuthPage defaultMode="signup" />} />
+            <Route path="/account" element={<CustomerAccountPage />} />
             <Route path="/booking-success" element={<BookingSuccessPage />} />
 
             {/* Admin Auth */}

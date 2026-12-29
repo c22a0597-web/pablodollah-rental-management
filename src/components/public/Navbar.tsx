@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Menu, X, Lock, MessageCircle } from 'lucide-react';
+import { Menu, X, Lock, MessageCircle, User } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Logo } from '../common/Logo';
 import { BUSINESS } from '../../config/business';
+import { useAuth } from '../../contexts/AuthContext';
 
 const NAV_LINKS = [
   { label: 'Home', href: '/#home' },
@@ -16,6 +17,7 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const { user } = useAuth();
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#07090f]/85 backdrop-blur-xl">
@@ -36,7 +38,14 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-2.5 lg:flex">
+          <Link
+            to={user ? '/account' : '/login'}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-blue-500/35 bg-blue-500/10 px-3 py-2 text-xs font-semibold text-blue-200 transition hover:bg-blue-500/20"
+          >
+            <User className="h-3.5 w-3.5" />
+            {user ? 'My Invoices & Account' : 'Sign In / Sign Up'}
+          </Link>
           <Link
             to="/admin"
             className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:border-white/25 hover:text-white"
@@ -45,7 +54,7 @@ export function Navbar() {
             Admin
           </Link>
           <a
-            href="#booking"
+            href="/#booking"
             className="btn-primary-gradient rounded-lg px-4 py-2 text-sm font-semibold text-white transition"
           >
             Book Now
@@ -76,8 +85,16 @@ export function Navbar() {
             ))}
           </nav>
           <div className="mt-4 flex flex-col gap-2.5">
+            <Link
+              to={user ? '/account' : '/login'}
+              onClick={() => setOpen(false)}
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-blue-500/40 bg-blue-500/15 px-4 py-2.5 text-sm font-semibold text-blue-200"
+            >
+              <User className="h-4 w-4" />
+              {user ? 'My Invoices & Account' : 'Sign In / Sign Up'}
+            </Link>
             <a
-              href="#booking"
+              href="/#booking"
               onClick={() => setOpen(false)}
               className="btn-primary-gradient rounded-lg px-4 py-2.5 text-center text-sm font-semibold text-white"
             >
