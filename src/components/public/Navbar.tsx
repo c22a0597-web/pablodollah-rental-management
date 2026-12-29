@@ -5,12 +5,13 @@ import { Logo } from '../common/Logo';
 import { BUSINESS } from '../../config/business';
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'Personal', href: '#personal-rental' },
-  { label: 'Events', href: '#event-rental' },
-  { label: 'How It Works', href: '#how-it-works' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/#home' },
+  { label: 'Personal', href: '/#personal-rental' },
+  { label: 'Events', href: '/#event-rental' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'How It Works', href: '/#how-it-works' },
+  { label: 'FAQ', href: '/#faq' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export function Navbar() {

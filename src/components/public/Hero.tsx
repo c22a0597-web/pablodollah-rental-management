@@ -1,7 +1,25 @@
 import { ArrowRight, MapPin, MessageCircle, ShieldCheck, Sparkles, Truck } from 'lucide-react';
-import { BUSINESS } from '../../config/business';
+import { BUSINESS, getFallbackProductImage } from '../../config/business';
+import { formatRM } from '../../lib/format';
+import type { Product } from '../../types/database';
 
-export function Hero() {
+interface HeroProps {
+  products?: Product[];
+}
+
+export function Hero({ products = [] }: HeroProps) {
+  const ps5 = products.find((p) => p.slug === 'playstation-5');
+  const sw = products.find((p) => p.slug === 'nintendo-switch-oled');
+  const ps4 = products.find((p) => p.slug === 'playbox-ps4');
+
+  const ps5Img = ps5?.image_url || getFallbackProductImage('playstation-5', 'personal');
+  const swImg = sw?.image_url || getFallbackProductImage('nintendo-switch-oled', 'personal');
+  const ps4Img = ps4?.image_url || getFallbackProductImage('playbox-ps4', 'personal');
+
+  const ps5Price = ps5 ? `${formatRM(ps5.daily_price).replace('.00', '')}/day` : 'RM100/day';
+  const swPrice = sw ? `${formatRM(sw.daily_price).replace('.00', '')}/day` : 'RM49/day';
+  const ps4Price = ps4 ? `${formatRM(ps4.daily_price).replace('.00', '')}/day` : 'RM49/day';
+
   return (
     <section id="home" className="relative overflow-hidden gaming-grid-bg">
       {/* Glow accents */}
@@ -81,42 +99,42 @@ export function Hero() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="col-span-2 overflow-hidden rounded-2xl border border-white/10 bg-black/50">
                   <img
-                    src="/images/playstation-5.jpg"
-                    alt="PlayStation 5 Rental"
+                    src={ps5Img}
+                    alt={ps5?.product_name || 'PlayStation 5 Rental'}
                     className="h-52 w-full object-cover transition duration-500 hover:scale-105"
                   />
                   <div className="flex items-center justify-between px-4 py-3">
                     <div>
-                      <div className="text-sm font-bold text-white">PlayStation 5</div>
+                      <div className="text-sm font-bold text-white">{ps5?.product_name || 'PlayStation 5'}</div>
                       <div className="text-xs text-slate-400">Next-gen 4K gaming</div>
                     </div>
                     <span className="rounded-lg bg-rose-600/20 px-2.5 py-1 text-xs font-bold text-rose-300">
-                      RM100/day
+                      {ps5Price}
                     </span>
                   </div>
                 </div>
 
                 <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/50">
                   <img
-                    src="/images/nintendo-switch-oled.jpg"
-                    alt="Nintendo Switch OLED Rental"
+                    src={swImg}
+                    alt={sw?.product_name || 'Nintendo Switch OLED Rental'}
                     className="h-32 w-full object-cover transition duration-500 hover:scale-105"
                   />
                   <div className="p-3">
-                    <div className="truncate text-xs font-bold text-white">Switch OLED</div>
-                    <div className="text-xs font-semibold text-blue-400">RM49/day</div>
+                    <div className="truncate text-xs font-bold text-white">{sw?.product_name || 'Switch OLED'}</div>
+                    <div className="text-xs font-semibold text-blue-400">{swPrice}</div>
                   </div>
                 </div>
 
                 <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/50">
                   <img
-                    src="/images/playbox-ps4.jpg"
-                    alt="PlayBox PS4 Rental"
+                    src={ps4Img}
+                    alt={ps4?.product_name || 'PlayBox PS4 Rental'}
                     className="h-32 w-full object-cover transition duration-500 hover:scale-105"
                   />
                   <div className="p-3">
-                    <div className="truncate text-xs font-bold text-white">PlayBox PS4</div>
-                    <div className="text-xs font-semibold text-blue-400">RM49/day</div>
+                    <div className="truncate text-xs font-bold text-white">{ps4?.product_name || 'PlayBox PS4'}</div>
+                    <div className="text-xs font-semibold text-blue-400">{ps4Price}</div>
                   </div>
                 </div>
               </div>

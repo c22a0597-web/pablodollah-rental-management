@@ -60,7 +60,7 @@ function calcRentalDays(startDate: string, endDate: string): number {
   const s = new Date(`${startDate}T00:00:00Z`);
   const e = new Date(`${endDate}T00:00:00Z`);
   const diffDays = Math.round((e.getTime() - s.getTime()) / (1000 * 60 * 60 * 24));
-  return Math.max(1, diffDays + 1);
+  return Math.max(1, diffDays);
 }
 
 function jsonResponse(body: unknown, status = 200): Response {

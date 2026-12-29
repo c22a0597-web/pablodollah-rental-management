@@ -151,6 +151,30 @@ export function ProductsPage() {
     }
   };
 
+  const handleQuickImageUpload = async (product: Product, file: File) => {
+    setUploading(true);
+    try {
+      const ext = file.name.split('.').pop() || 'jpg';
+      const path = `${product.slug}-${Date.now()}.${ext}`;
+      const { error } = await supabase.storage
+        .from('product-images')
+        .upload(path, file, { upsert: true, contentType: file.type });
+      if (error) throw error;
+      const { data } = supabase.storage.from('product-images').getPublicUrl(path);
+      const { error: updErr } = await supabase
+        .from('products')
+        .update({ image_url: data.publicUrl })
+        .eq('id', product.id);
+      if (updErr) throw updErr;
+      showToast(`${product.product_name} photo updated live!`, 'success');
+      void loadProducts();
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Quick photo upload failed.', 'error');
+    } finally {
+      setUploading(false);
+    }
+  };
+
   const toggleActive = async (p: Product) => {
     const { error } = await supabase.from('products').update({ is_active: !p.is_active }).eq('id', p.id);
     if (error) {
@@ -197,11 +221,26 @@ export function ProductsPage() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((p) => (
             <div key={p.id} className={`flex flex-col overflow-hidden rounded-2xl border bg-[#0d1220] ${p.is_active ? 'border-white/10' : 'border-rose-500/30 opacity-75'}`}>
-              <img
-                src={p.image_url || getFallbackProductImage(p.slug, p.category)}
-                alt={p.product_name}
-                className="h-44 w-full object-cover"
-              />
+              <div className="relative h-44 w-full overflow-hidden bg-black">
+                <img
+                  src={p.image_url || getFallbackProductImage(p.slug, p.category)}
+                  alt={p.product_name}
+                  className="h-full w-full object-cover"
+                />
+                <label className="absolute bottom-2.5 right-2.5 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/25 bg-black/75 px-2.5 py-1.5 text-[11px] font-bold text-white backdrop-blur-md hover:bg-rose-600">
+                  <Upload className="h-3.5 w-3.5" />
+                  Tukar Gambar
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) void handleQuickImageUpload(p, file);
+                    }}
+                  />
+                </label>
+              </div>
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex items-center justify-between gap-2">
                   <StatusBadge status={p.category} />

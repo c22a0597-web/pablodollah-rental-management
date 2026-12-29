@@ -6,6 +6,7 @@ import { HowItWorks } from '../components/public/HowItWorks';
 import { BookingForm } from '../components/public/BookingForm';
 import { FAQSection } from '../components/public/FAQSection';
 import { ContactSection } from '../components/public/ContactSection';
+import { BlogPreviewSection } from '../components/public/BlogPreviewSection';
 import { Footer } from '../components/public/Footer';
 import { supabase } from '../lib/supabase';
 import type { Product } from '../types/database';
@@ -42,7 +43,7 @@ export function HomePage() {
     <div className="min-h-screen bg-[#07090f] text-white">
       <Navbar />
       <main>
-        <Hero />
+        <Hero products={products} />
         <ProductCatalogue
           products={products}
           loading={loading}
@@ -54,6 +55,7 @@ export function HomePage() {
           preselectedProductId={preselectedProductId}
           onClearPreselect={handleClearPreselect}
         />
+        <BlogPreviewSection />
         <FAQSection />
         <ContactSection />
       </main>

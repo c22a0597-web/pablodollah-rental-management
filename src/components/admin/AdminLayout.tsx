@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { NavLink, Outlet, useNavigate, Link } from 'react-router-dom';
 import {
   BarChart3,
+  BookOpen,
   CalendarRange,
   ExternalLink,
   FileSpreadsheet,
@@ -27,7 +28,8 @@ const NAV_ITEMS = [
   { to: '/admin/invoices', label: 'Invoices', icon: FileSpreadsheet },
   { to: '/admin/receipts', label: 'Receipts', icon: Receipt },
   { to: '/admin/reports', label: 'Reports', icon: BarChart3 },
-  { to: '/admin/products', label: 'Products', icon: Gamepad2 },
+  { to: '/admin/products', label: 'Products & Prices', icon: Gamepad2 },
+  { to: '/admin/blog', label: 'Blog', icon: BookOpen },
   { to: '/admin/settings', label: 'Settings & Logs', icon: Settings },
 ];
 

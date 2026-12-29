@@ -35,7 +35,8 @@ export function calculateRentalDays(startDate: string, endDate: string): number 
   const e = new Date(`${endDate}T00:00:00Z`);
   if (Number.isNaN(s.getTime()) || Number.isNaN(e.getTime()) || e < s) return 0;
   const diffDays = Math.round((e.getTime() - s.getTime()) / (1000 * 60 * 60 * 24));
-  return Math.max(1, diffDays + 1);
+  // 1-day rental = e.g. 29 Dec pickup -> 30 Dec return (same-day return counts as min 1 day)
+  return Math.max(1, diffDays);
 }
 
 export function normalizeMyPhone(raw: string): string {

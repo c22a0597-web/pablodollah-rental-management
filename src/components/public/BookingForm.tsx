@@ -348,7 +348,7 @@ export function BookingForm({ products, preselectedProductId, onClearPreselect }
                 2. Rental Dates &amp; Delivery Method
               </div>
 
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div className="mt-5 grid gap-4 sm:grid-cols-3">
                 <div>
                   <label className="mb-1.5 block text-xs font-semibold text-slate-300">Rental Start Date *</label>
                   <input
@@ -358,10 +358,27 @@ export function BookingForm({ products, preselectedProductId, onClearPreselect }
                     onChange={(e) => {
                       const val = e.target.value;
                       setStartDate(val);
-                      if (endDate < val) setEndDate(val);
+                      if (endDate <= val) setEndDate(addDaysISO(val, Math.max(1, rentalDays || 1)));
                     }}
                     required
                     className="w-full rounded-xl border border-white/15 bg-[#07090f] px-4 py-2.5 text-sm text-white outline-none focus:border-blue-500"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-300">Berapa Hari (Number of Days) *</label>
+                  <input
+                    type="number"
+                    min={1}
+                    max={60}
+                    value={rentalDays || 1}
+                    onChange={(e) => {
+                      const days = Math.min(60, Math.max(1, Math.floor(Number(e.target.value) || 1)));
+                      if (startDate) {
+                        setEndDate(addDaysISO(startDate, days));
+                      }
+                    }}
+                    required
+                    className="w-full rounded-xl border border-white/15 bg-[#07090f] px-4 py-2.5 text-sm font-bold text-blue-300 outline-none focus:border-blue-500"
                   />
                 </div>
                 <div>
@@ -376,6 +393,9 @@ export function BookingForm({ products, preselectedProductId, onClearPreselect }
                   />
                 </div>
               </div>
+              <p className="mt-2 text-[11px] text-slate-400">
+                1 day rental = e.g. pickup {startDate} → return {addDaysISO(startDate || today, 1)} (24 hours).
+              </p>
 
               {dateInvalid && (
                 <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-rose-400">
