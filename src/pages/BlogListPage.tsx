@@ -30,7 +30,7 @@ export function BlogListPage() {
         <Link to="/" className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-white">
           <ArrowLeft className="h-4 w-4" /> Back to Home
         </Link>
-        <h1 className="mt-4 text-3xl font-black sm:text-4xl">pablodollahrentalservices Blog</h1>
+        <h1 className="mt-4 text-3xl font-black sm:text-4xl">Pablodollah Rental Services Blog</h1>
         <p className="mt-2 max-w-2xl text-sm text-slate-400">
           Gaming tips, console comparisons, and event planning guides for Selangor &amp; Kuala Lumpur.
         </p>

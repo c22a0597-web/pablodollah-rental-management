@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "pablodollah-rental-management",
+  "name": "pablodollah-rental-services",
   "compatibility_date": "2026-12-29",
   "assets": {
     "directory": "./dist",

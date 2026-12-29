@@ -1,6 +1,6 @@
 export const BUSINESS = {
-  name: 'pablodollahrentalservices',
-  shortName: 'pablodollahrentalservices',
+  name: 'Pablodollah Rental Services',
+  shortName: 'Pablodollah Rental Services',
   tagline: 'PLAY MORE, PAY LESS.',
   location: 'Bandar Mahkota Cheras, Selangor',
   coverageText: 'Selangor & Kuala Lumpur ONLY',

@@ -17,7 +17,7 @@ export function Logo({ compact = false, className = '' }: LogoProps) {
       {!compact && (
         <div className="min-w-0 leading-tight">
           <div className="truncate text-sm font-extrabold tracking-tight text-white sm:text-[15px]">
-            pablodollah<span className="text-rose-500">rentalservices</span>
+            Pablodollah <span className="text-rose-500">Rental Services</span>
           </div>
           <div className="text-[10px] font-semibold tracking-[0.16em] text-blue-400">
             {BUSINESS.tagline.replace('.', '')}
